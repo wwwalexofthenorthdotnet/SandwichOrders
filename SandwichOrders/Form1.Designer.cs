@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             this.bxSubSize = new System.Windows.Forms.GroupBox();
-            this.chkFootlong = new System.Windows.Forms.CheckBox();
-            this.chkSixInch = new System.Windows.Forms.CheckBox();
             this.lblChanges = new System.Windows.Forms.Label();
             this.lblChangesNumber = new System.Windows.Forms.Label();
             this.lblFixings = new System.Windows.Forms.Label();
@@ -44,42 +42,21 @@
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnQuit = new System.Windows.Forms.Button();
             this.lblPrice = new System.Windows.Forms.Label();
+            this.btnSixInch = new System.Windows.Forms.RadioButton();
+            this.btnFootLong = new System.Windows.Forms.RadioButton();
             this.bxSubSize.SuspendLayout();
             this.SuspendLayout();
             // 
             // bxSubSize
             // 
-            this.bxSubSize.Controls.Add(this.chkFootlong);
-            this.bxSubSize.Controls.Add(this.chkSixInch);
+            this.bxSubSize.Controls.Add(this.btnFootLong);
+            this.bxSubSize.Controls.Add(this.btnSixInch);
             this.bxSubSize.Location = new System.Drawing.Point(29, 47);
             this.bxSubSize.Name = "bxSubSize";
             this.bxSubSize.Size = new System.Drawing.Size(200, 71);
             this.bxSubSize.TabIndex = 1;
             this.bxSubSize.TabStop = false;
             this.bxSubSize.Text = "SubSize";
-            // 
-            // chkFootlong
-            // 
-            this.chkFootlong.AutoSize = true;
-            this.chkFootlong.Location = new System.Drawing.Point(103, 28);
-            this.chkFootlong.Name = "chkFootlong";
-            this.chkFootlong.Size = new System.Drawing.Size(71, 17);
-            this.chkFootlong.TabIndex = 1;
-            this.chkFootlong.Text = "FootLong";
-            this.chkFootlong.UseVisualStyleBackColor = true;
-            this.chkFootlong.CheckedChanged += new System.EventHandler(this.chkFootlong_CheckedChanged);
-            // 
-            // chkSixInch
-            // 
-            this.chkSixInch.AutoSize = true;
-            this.chkSixInch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.chkSixInch.Location = new System.Drawing.Point(16, 28);
-            this.chkSixInch.Name = "chkSixInch";
-            this.chkSixInch.Size = new System.Drawing.Size(56, 17);
-            this.chkSixInch.TabIndex = 0;
-            this.chkSixInch.Text = "6 Inch";
-            this.chkSixInch.UseVisualStyleBackColor = true;
-            this.chkSixInch.CheckedChanged += new System.EventHandler(this.chkSixInch_CheckedChanged);
             // 
             // lblChanges
             // 
@@ -117,6 +94,7 @@
             this.chkLettuce.TabIndex = 5;
             this.chkLettuce.Text = "Lettuce";
             this.chkLettuce.UseVisualStyleBackColor = true;
+            this.chkLettuce.CheckedChanged += new System.EventHandler(this.chkLettuce_CheckedChanged);
             // 
             // chkMustard
             // 
@@ -167,6 +145,7 @@
             this.chkCheese.TabIndex = 9;
             this.chkCheese.Text = "Cheese";
             this.chkCheese.UseVisualStyleBackColor = true;
+            this.chkCheese.CheckedChanged += new System.EventHandler(this.chkCheese_CheckedChanged);
             // 
             // btnCalculate
             // 
@@ -207,11 +186,33 @@
             this.lblPrice.TabIndex = 14;
             this.lblPrice.Text = "Price:";
             // 
+            // btnSixInch
+            // 
+            this.btnSixInch.AutoSize = true;
+            this.btnSixInch.Checked = true;
+            this.btnSixInch.Location = new System.Drawing.Point(11, 28);
+            this.btnSixInch.Name = "btnSixInch";
+            this.btnSixInch.Size = new System.Drawing.Size(63, 17);
+            this.btnSixInch.TabIndex = 2;
+            this.btnSixInch.TabStop = true;
+            this.btnSixInch.Text = "Six Inch";
+            this.btnSixInch.UseVisualStyleBackColor = true;
+            // 
+            // btnFootLong
+            // 
+            this.btnFootLong.AutoSize = true;
+            this.btnFootLong.Location = new System.Drawing.Point(103, 28);
+            this.btnFootLong.Name = "btnFootLong";
+            this.btnFootLong.Size = new System.Drawing.Size(66, 17);
+            this.btnFootLong.TabIndex = 3;
+            this.btnFootLong.Text = "Footlong";
+            this.btnFootLong.UseVisualStyleBackColor = true;
+            // 
             // mainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.ForestGreen;
+            this.BackColor = System.Drawing.Color.Moccasin;
             this.ClientSize = new System.Drawing.Size(554, 342);
             this.Controls.Add(this.lblPrice);
             this.Controls.Add(this.btnQuit);
@@ -239,8 +240,6 @@
         #endregion
         private System.Windows.Forms.GroupBox bxSubSize;
         private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.CheckBox chkFootlong;
-        private System.Windows.Forms.CheckBox chkSixInch;
         private System.Windows.Forms.Label lblChanges;
         private System.Windows.Forms.Label lblChangesNumber;
         private System.Windows.Forms.Label lblFixings;
@@ -254,6 +253,8 @@
         private System.Windows.Forms.Button btnSubmit;
         private System.Windows.Forms.Button btnQuit;
         private System.Windows.Forms.Label lblPrice;
+        private System.Windows.Forms.RadioButton btnFootLong;
+        private System.Windows.Forms.RadioButton btnSixInch;
     }
 }
 

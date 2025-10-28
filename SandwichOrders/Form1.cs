@@ -13,6 +13,8 @@ namespace SandwichOrders
 {
     public partial class mainForm : Form
     {
+
+        double price;
         public mainForm()
         {
             InitializeComponent();
@@ -20,19 +22,8 @@ namespace SandwichOrders
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
-            double price = 0.00;
-            if (chkSixInch.Checked)
-                price = price + 2.50;
-            if (chkFootlong.Checked)
-                price = price + 4;
-            if (chkLettuce.Checked)
-                price = price + 0.10;
-            if (chkOnions.Checked)
-                price = price + 0.10; 
-            if (chkTomato.Checked)
-                price = price + 0.10;
-            if (chkCheese.Checked)
-                price = price + 0.50;
+            
+            price = CalculatePrice();
 
             lblPrice.Text ="Price: " + price.ToString("c");
 
@@ -40,14 +31,14 @@ namespace SandwichOrders
 
         private void chkSixInch_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkFootlong.Checked)
-                chkFootlong.Checked = false;
+            if (btnFootLong.Checked)
+                btnFootLong.Checked = false;
         }
 
         private void chkFootlong_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkSixInch.Checked)
-                chkSixInch.Checked = false;
+            if (btnSixInch.Checked)
+                btnSixInch.Checked = false;
         }
 
         private void btnQuit_Click(object sender, EventArgs e)
@@ -58,8 +49,41 @@ namespace SandwichOrders
         private void btnSubmit_Click(object sender, EventArgs e)
         {
             int orderNum;
+            price = CalculatePrice();
             Random generator = new Random();
-            orderNum = generator.Next(100);
+            orderNum = generator.Next(1000);
+
+            MessageBox.Show("Your Sub Costs: " + price.ToString("c"), "Order: " + orderNum);
+
+        }
+
+        private void chkLettuce_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+        public double CalculatePrice()
+        {
+            double price = 0.00;
+            if (btnSixInch.Checked)
+                price = price + 2.50;
+            if (btnFootLong.Checked)
+                price = price + 4;
+            if (chkLettuce.Checked)
+                price = price + 0.10;
+            if (chkOnions.Checked)
+                price = price + 0.10;
+            if (chkTomato.Checked)
+                price = price + 0.10;
+            if (chkCheese.Checked)
+                price = price + 0.50;
+
+            return price;
+        }
+
+        private void chkCheese_CheckedChanged(object sender, EventArgs e)
+        {
+            //price = CalculatePrice();
+            //lblPrice.Text = price.ToString("C");
         }
     }
 }
