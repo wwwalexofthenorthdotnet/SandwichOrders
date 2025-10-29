@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,10 @@ namespace SandwichOrders
     {
 
         double price;
+        bool sixInch = true, footlong = false;
+        int changes = 0;
+        List<string> fixings = new List<string>();
+
         public mainForm()
         {
             InitializeComponent();
@@ -29,36 +34,63 @@ namespace SandwichOrders
 
         }
 
-        private void chkSixInch_CheckedChanged(object sender, EventArgs e)
-        {
-            if (btnFootLong.Checked)
-                btnFootLong.Checked = false;
-        }
-
-        private void chkFootlong_CheckedChanged(object sender, EventArgs e)
-        {
-            if (btnSixInch.Checked)
-                btnSixInch.Checked = false;
-        }
-
         private void btnQuit_Click(object sender, EventArgs e)
         {
-            Close();
+            string message = "Are you sure you would like to quit? \n Unsaved data will be lost.";
+            string title = "Quit";
+          
+            MessageBoxButtons buttons = MessageBoxButtons.YesNo;
+            DialogResult result = MessageBox.Show(message, title, buttons);
+            if (result == DialogResult.Yes)
+            {
+                Close();
+            }
+
         }
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
             int orderNum;
+            string subLength = "Six Inch";
             price = CalculatePrice();
             Random generator = new Random();
             orderNum = generator.Next(1000);
 
-            MessageBox.Show("Your Sub Costs: " + price.ToString("c"), "Order: " + orderNum);
+            if (sixInch)
+                subLength = "Six Inch";
+            else if (footlong)
+                subLength = "Footlong";
 
+            string message = "Your Sub Costs: " + price.ToString("c") + "\n" + subLength + "\n" + string.Join(Environment.NewLine, fixings); ;
+            string title = "Order: " + orderNum;
+            MessageBox.Show(message, title);
+
+            btnSixInch.Checked = true;
+            btnFootLong.Checked = false;
+            chkLettuce.Checked = false;
+            chkTomato.Checked = false;
+            chkOnions.Checked = false;
+            chkCheese.Checked = false;
+            chkMayonnaise.Checked = false;
+            chkMustard.Checked = false;
+            fixings.Clear();
         }
 
         private void chkLettuce_CheckedChanged(object sender, EventArgs e)
         {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkLettuce.Checked)
+            {
+                changes = changes + 1;
+                fixings.Add("lettuce");
+            }
+            else if (!chkLettuce.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("lettuce");
+            }
+            lblChangesNumber.Text = changes.ToString();
 
         }
         public double CalculatePrice()
@@ -82,8 +114,115 @@ namespace SandwichOrders
 
         private void chkCheese_CheckedChanged(object sender, EventArgs e)
         {
-            //price = CalculatePrice();
-            //lblPrice.Text = price.ToString("C");
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkCheese.Checked)
+            {
+                changes = changes + 1;
+                fixings.Add("cheese");
+            }
+            else if (!chkCheese.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("cheese");
+            }
+            lblChangesNumber.Text = changes.ToString();
+
+        }
+
+        private void chkTomato_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkTomato.Checked)
+            {
+                changes = changes + 1;
+                fixings.Remove("tomato");
+            }
+            else if (!chkTomato.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("tomato");
+            }
+            lblChangesNumber.Text = changes.ToString();
+
+        }
+
+        private void chkOnions_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkOnions.Checked)
+            {
+                changes = changes + 1;
+                fixings.Add("onions");
+            }
+            else if (!chkOnions.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("onions");
+            }
+            lblChangesNumber.Text = changes.ToString();
+
+        }
+
+        private void chkMustard_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkMustard.Checked)
+            {
+                changes = changes + 1;
+                fixings.Add("mustard");
+            }
+            else if (!chkMustard.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("mustard");
+            }
+            lblChangesNumber.Text = changes.ToString();
+
+        }
+
+        private void chkMayonnaise_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (chkMayonnaise.Checked)
+            {
+                changes = changes + 1;
+                fixings.Add("mayonnaise");
+            }
+            else if (!chkMayonnaise.Checked)
+            {
+                changes = changes - 1;
+                fixings.Remove("mayonnaise");
+            }
+            lblChangesNumber.Text = changes.ToString();
+
+        }
+
+        private void btnFootLong_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (btnFootLong.Checked)
+            {
+                footlong = true;
+                sixInch = false;
+            }
+
+        }
+
+        private void btnSixInch_CheckedChanged(object sender, EventArgs e)
+        {
+            price = CalculatePrice();
+            lblPrice.Text = price.ToString("C");
+            if (btnSixInch.Checked)
+            {
+                sixInch = true;
+                footlong = false;
+            }
         }
     }
 }

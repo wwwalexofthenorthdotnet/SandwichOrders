@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.bxSubSize = new System.Windows.Forms.GroupBox();
+            this.btnFootLong = new System.Windows.Forms.RadioButton();
+            this.btnSixInch = new System.Windows.Forms.RadioButton();
             this.lblChanges = new System.Windows.Forms.Label();
             this.lblChangesNumber = new System.Windows.Forms.Label();
             this.lblFixings = new System.Windows.Forms.Label();
@@ -38,12 +40,9 @@
             this.chkTomato = new System.Windows.Forms.CheckBox();
             this.chkMayonnaise = new System.Windows.Forms.CheckBox();
             this.chkCheese = new System.Windows.Forms.CheckBox();
-            this.btnCalculate = new System.Windows.Forms.Button();
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnQuit = new System.Windows.Forms.Button();
             this.lblPrice = new System.Windows.Forms.Label();
-            this.btnSixInch = new System.Windows.Forms.RadioButton();
-            this.btnFootLong = new System.Windows.Forms.RadioButton();
             this.bxSubSize.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -57,6 +56,30 @@
             this.bxSubSize.TabIndex = 1;
             this.bxSubSize.TabStop = false;
             this.bxSubSize.Text = "SubSize";
+            // 
+            // btnFootLong
+            // 
+            this.btnFootLong.AutoSize = true;
+            this.btnFootLong.Location = new System.Drawing.Point(103, 28);
+            this.btnFootLong.Name = "btnFootLong";
+            this.btnFootLong.Size = new System.Drawing.Size(66, 17);
+            this.btnFootLong.TabIndex = 3;
+            this.btnFootLong.Text = "Footlong";
+            this.btnFootLong.UseVisualStyleBackColor = true;
+            this.btnFootLong.CheckedChanged += new System.EventHandler(this.btnFootLong_CheckedChanged);
+            // 
+            // btnSixInch
+            // 
+            this.btnSixInch.AutoSize = true;
+            this.btnSixInch.Checked = true;
+            this.btnSixInch.Location = new System.Drawing.Point(11, 28);
+            this.btnSixInch.Name = "btnSixInch";
+            this.btnSixInch.Size = new System.Drawing.Size(63, 17);
+            this.btnSixInch.TabIndex = 2;
+            this.btnSixInch.TabStop = true;
+            this.btnSixInch.Text = "Six Inch";
+            this.btnSixInch.UseVisualStyleBackColor = true;
+            this.btnSixInch.CheckedChanged += new System.EventHandler(this.btnSixInch_CheckedChanged);
             // 
             // lblChanges
             // 
@@ -105,6 +128,7 @@
             this.chkMustard.TabIndex = 6;
             this.chkMustard.Text = "Mustard";
             this.chkMustard.UseVisualStyleBackColor = true;
+            this.chkMustard.CheckedChanged += new System.EventHandler(this.chkMustard_CheckedChanged);
             // 
             // chkOnions
             // 
@@ -115,6 +139,7 @@
             this.chkOnions.TabIndex = 8;
             this.chkOnions.Text = "Onion";
             this.chkOnions.UseVisualStyleBackColor = true;
+            this.chkOnions.CheckedChanged += new System.EventHandler(this.chkOnions_CheckedChanged);
             // 
             // chkTomato
             // 
@@ -125,6 +150,7 @@
             this.chkTomato.TabIndex = 7;
             this.chkTomato.Text = "Tomato";
             this.chkTomato.UseVisualStyleBackColor = true;
+            this.chkTomato.CheckedChanged += new System.EventHandler(this.chkTomato_CheckedChanged);
             // 
             // chkMayonnaise
             // 
@@ -135,6 +161,7 @@
             this.chkMayonnaise.TabIndex = 10;
             this.chkMayonnaise.Text = "Mayonnaise";
             this.chkMayonnaise.UseVisualStyleBackColor = true;
+            this.chkMayonnaise.CheckedChanged += new System.EventHandler(this.chkMayonnaise_CheckedChanged);
             // 
             // chkCheese
             // 
@@ -147,19 +174,9 @@
             this.chkCheese.UseVisualStyleBackColor = true;
             this.chkCheese.CheckedChanged += new System.EventHandler(this.chkCheese_CheckedChanged);
             // 
-            // btnCalculate
-            // 
-            this.btnCalculate.Location = new System.Drawing.Point(153, 264);
-            this.btnCalculate.Name = "btnCalculate";
-            this.btnCalculate.Size = new System.Drawing.Size(103, 23);
-            this.btnCalculate.TabIndex = 11;
-            this.btnCalculate.Text = "Calculate Price";
-            this.btnCalculate.UseVisualStyleBackColor = true;
-            this.btnCalculate.Click += new System.EventHandler(this.btnCalculate_Click);
-            // 
             // btnSubmit
             // 
-            this.btnSubmit.Location = new System.Drawing.Point(304, 264);
+            this.btnSubmit.Location = new System.Drawing.Point(303, 307);
             this.btnSubmit.Name = "btnSubmit";
             this.btnSubmit.Size = new System.Drawing.Size(103, 23);
             this.btnSubmit.TabIndex = 12;
@@ -169,11 +186,11 @@
             // 
             // btnQuit
             // 
-            this.btnQuit.Location = new System.Drawing.Point(458, 307);
+            this.btnQuit.Location = new System.Drawing.Point(412, 307);
             this.btnQuit.Name = "btnQuit";
-            this.btnQuit.Size = new System.Drawing.Size(75, 23);
+            this.btnQuit.Size = new System.Drawing.Size(121, 23);
             this.btnQuit.TabIndex = 13;
-            this.btnQuit.Text = "Exit";
+            this.btnQuit.Text = "Exit without saving";
             this.btnQuit.UseVisualStyleBackColor = true;
             this.btnQuit.Click += new System.EventHandler(this.btnQuit_Click);
             // 
@@ -184,29 +201,7 @@
             this.lblPrice.Name = "lblPrice";
             this.lblPrice.Size = new System.Drawing.Size(34, 13);
             this.lblPrice.TabIndex = 14;
-            this.lblPrice.Text = "Price:";
-            // 
-            // btnSixInch
-            // 
-            this.btnSixInch.AutoSize = true;
-            this.btnSixInch.Checked = true;
-            this.btnSixInch.Location = new System.Drawing.Point(11, 28);
-            this.btnSixInch.Name = "btnSixInch";
-            this.btnSixInch.Size = new System.Drawing.Size(63, 17);
-            this.btnSixInch.TabIndex = 2;
-            this.btnSixInch.TabStop = true;
-            this.btnSixInch.Text = "Six Inch";
-            this.btnSixInch.UseVisualStyleBackColor = true;
-            // 
-            // btnFootLong
-            // 
-            this.btnFootLong.AutoSize = true;
-            this.btnFootLong.Location = new System.Drawing.Point(103, 28);
-            this.btnFootLong.Name = "btnFootLong";
-            this.btnFootLong.Size = new System.Drawing.Size(66, 17);
-            this.btnFootLong.TabIndex = 3;
-            this.btnFootLong.Text = "Footlong";
-            this.btnFootLong.UseVisualStyleBackColor = true;
+            this.lblPrice.Text = "$2.50";
             // 
             // mainForm
             // 
@@ -217,7 +212,6 @@
             this.Controls.Add(this.lblPrice);
             this.Controls.Add(this.btnQuit);
             this.Controls.Add(this.btnSubmit);
-            this.Controls.Add(this.btnCalculate);
             this.Controls.Add(this.chkMayonnaise);
             this.Controls.Add(this.chkCheese);
             this.Controls.Add(this.chkOnions);
@@ -249,7 +243,6 @@
         private System.Windows.Forms.CheckBox chkTomato;
         private System.Windows.Forms.CheckBox chkMayonnaise;
         private System.Windows.Forms.CheckBox chkCheese;
-        private System.Windows.Forms.Button btnCalculate;
         private System.Windows.Forms.Button btnSubmit;
         private System.Windows.Forms.Button btnQuit;
         private System.Windows.Forms.Label lblPrice;
